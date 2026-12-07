@@ -58,6 +58,10 @@ resource "aws_instance" "monitor" {
 
   vpc_security_group_ids = var.security_group_ids
 
+  root_block_device {
+    volume_size = var.root_volume_size
+  }
+
   # Prometheus runs in a docker bridge network, one hop away from IMDS
   metadata_options {
     http_tokens                 = "required"

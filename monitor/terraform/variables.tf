@@ -53,6 +53,12 @@ variable "security_group_ids" {
   default     = []
 }
 
+variable "root_volume_size" {
+  description = "Root EBS volume size: system, swap, docker images and container logs"
+  type        = number
+  default     = 8
+}
+
 variable "prometheus_volume_size" {
   description = "EBS volume size to use for prometheus data"
   type        = number
