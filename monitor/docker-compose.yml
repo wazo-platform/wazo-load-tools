@@ -1,7 +1,14 @@
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 50m
+    max-file: "3"
+
 services:
   grafana:
     image: grafana/grafana-oss:latest
     container_name: grafana
+    logging: *logging
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -21,6 +28,7 @@ services:
   prometheus:
     image: prom/prometheus:latest
     container_name: prometheus
+    logging: *logging
     restart: unless-stopped
     ports:
       - "9090:9090"
@@ -47,6 +55,7 @@ services:
   alertmanager:
     image: prom/alertmanager:latest
     container_name: alertmanager
+    logging: *logging
     restart: unless-stopped
     ports:
       - "9093:9093"
@@ -62,6 +71,7 @@ services:
   pyroscope:
     image: grafana/pyroscope:latest
     container_name: pyroscope
+    logging: *logging
     restart: unless-stopped
     ports:
       - "4040:4040"
